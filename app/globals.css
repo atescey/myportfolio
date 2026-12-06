@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: #0B0A10; color: #F4EFF8; overflow-x: hidden; font-family: "Plus Jakarta Sans", sans-serif; }
+
+@layer components {
+  .ambient {
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(244,114,182,.14), transparent 38%),
+      radial-gradient(circle at 86% 18%, rgba(168,85,247,.16), transparent 42%),
+      radial-gradient(circle at 50% 62%, rgba(168,85,247,.08), transparent 46%),
+      radial-gradient(circle at 82% 88%, rgba(244,114,182,.10), transparent 40%);
+  }
+  .glass {
+    background: rgba(255,255,255,.03); backdrop-filter: blur(16px); border: 1px solid #272235;
+    transition: border-color .2s ease-out, box-shadow .2s ease-out;
+  }
+  .glass:hover { border-color: rgba(244,114,182,.45); box-shadow: 0 0 32px rgba(244,114,182,.10), 0 0 18px rgba(168,85,247,.10); }
+  .chip {
+    display: inline-block; font: 500 12px/18px "JetBrains Mono", monospace; padding: 4px 12px;
+    border-radius: 9999px; background: #171420; border: 1px solid #272235; color: #B8B2C4;
+  }
+  .chip-hover { cursor: default; transition: color .15s, border-color .15s; }
+  .chip-hover:hover { color: #F472B6; border-color: rgba(244,114,182,.6); }
+  .eyebrow { font: 500 12px/18px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #F472B6; }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid #272235; background: #08070C; }
+  .lnk { font: 600 13px "JetBrains Mono", monospace; color: #F472B6; }
+  .lnk:hover { text-decoration: underline; }
+  .pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #F472B6;
+    animation: ring 2s cubic-bezier(.2,0,0,1) infinite;
+  }
+}
+@keyframes ring { 0% { transform: scale(.95); opacity: .9; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+a:focus-visible, button:focus-visible { outline: 2px solid #F472B6; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } html { scroll-behavior: auto; } }
