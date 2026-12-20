@@ -4,8 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Download, FileText } from "lucide-react";
 
 const options = [
-  { label: "Türkçe", badge: "TR", href: "/Ceyda-Atesoglu-CV-TR-ATS.pdf", download: "Ceyda-Atesoglu-CV-TR-ATS.pdf" },
-  { label: "English", badge: "ENG", href: "/Ceyda-Atesoglu-CV-EN-ATS.pdf", download: "Ceyda-Atesoglu-CV-EN-ATS.pdf" },
+  { label: "Türkçe", badge: "TR", href: encodeURI("/Ceyda Ateşoğlu CV - Tr.pdf"), download: "Ceyda Ateşoğlu CV - Tr.pdf" },
+  { label: "English", badge: "ENG", href: encodeURI("/Ceyda Ateşoğlu CV - Eng.pdf"), download: "Ceyda Ateşoğlu CV - Eng.pdf" },
 ];
 
 export default function CvMenu() {

@@ -101,9 +101,9 @@ export const projects: Project[] = [
 export const moreRepos = ["RickMortyUniverse", "memory-card-game", "PetAdoption-App"];
 
 export const skills = {
-  languages: ["Java", "C", "Python", "JavaScript", "TypeScript"],
-  web: ["Next.js", ".NET 10 Web API", "HTML5", "CSS3", "SQL", "Supabase", "RESTful API"],
+  languages: ["Java", "C", "C#", "Python", "JavaScript", "TypeScript"],
+  web: ["Next.js", ".NET 10 Web API", "Node.js", "HTML5", "CSS3", "SQL", "PostgreSQL", "MSSQL", "MySQL", "Supabase (RLS & Triggers)", "RESTful API"],
   mobile: ["React Native", "Expo", "Cross-Platform Architecture"],
   ai: ["YOLOv8", "OpenCV"],
-  tools: ["Git", "GitHub", "Database Modeling"],
+  tools: ["Git", "GitHub", "Docker", "Vercel", "Database Modeling"],
 };
