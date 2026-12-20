@@ -61,7 +61,7 @@ function Card({ p, onOpenDetails }: { p: Project; onOpenDetails?: () => void }) 
                   className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold text-on-surface hover:text-primary transition-colors"
                 >
                   <Sparkles size={14} className="text-primary" aria-hidden="true" />
-                  Öne Çıkan Özellikler
+                  Highlights
                 </button>
               )}
             </div>
@@ -82,7 +82,22 @@ function Card({ p, onOpenDetails }: { p: Project; onOpenDetails?: () => void }) 
           </div>
         </header>
         <p className="text-[15px] leading-6 text-on-surface-variant">{p.desc}</p>
-        <footer className="pt-3 border-t border-outline-variant flex flex-col gap-3"><Chips items={p.chips} /><Links p={p} /></footer>
+        <footer className="pt-3 border-t border-outline-variant flex flex-col gap-3">
+        <Chips items={p.chips} />
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Links p={p} />
+          {p.features && p.features.length > 0 && onOpenDetails && (
+            <button
+              type="button"
+              onClick={onOpenDetails}
+              className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold text-on-surface hover:text-primary transition-colors"
+            >
+              <Sparkles size={14} className="text-primary" aria-hidden="true" />
+              Highlights
+            </button>
+          )}
+        </div>
+      </footer>
       </article>
     );
   }
@@ -95,7 +110,22 @@ function Card({ p, onOpenDetails }: { p: Project; onOpenDetails?: () => void }) 
           <p className="text-[15px] leading-6 text-on-surface-variant mt-1.5">{p.desc}</p>
         </header>
       </div>
-      <footer className="pt-3 border-t border-outline-variant flex flex-col gap-3"><Chips items={p.chips} /><Links p={p} /></footer>
+      <footer className="pt-3 border-t border-outline-variant flex flex-col gap-3">
+        <Chips items={p.chips} />
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Links p={p} />
+          {p.features && p.features.length > 0 && onOpenDetails && (
+            <button
+              type="button"
+              onClick={onOpenDetails}
+              className="inline-flex items-center gap-1.5 font-mono text-[13px] font-semibold text-on-surface hover:text-primary transition-colors"
+            >
+              <Sparkles size={14} className="text-primary" aria-hidden="true" />
+              Highlights
+            </button>
+          )}
+        </div>
+      </footer>
     </article>
   );
 }
@@ -182,7 +212,7 @@ export default function Projects() {
               </div>
               <button
                 type="button"
-                aria-label="Kapat"
+                aria-label="Close"
                 onClick={() => setSelectedProject(null)}
                 className="w-9 h-9 shrink-0 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-primary inline-flex items-center justify-center"
               >
@@ -194,7 +224,7 @@ export default function Projects() {
 
             {selectedProject.features && selectedProject.features.length > 0 && (
               <div className="flex flex-col gap-3">
-                <h4 className="font-mono text-xs uppercase tracking-wider text-primary">Öne Çıkan Özellikler</h4>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-primary">Highlights</h4>
                 <ol className="flex flex-col gap-2.5">
                   {selectedProject.features.map((feat, idx) => (
                     <li key={feat.title} className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant text-sm leading-6">
