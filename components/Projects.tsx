@@ -40,7 +40,7 @@ function Card({ p, onOpenDetails }: { p: Project; onOpenDetails?: () => void }) 
   if (p.layout === "featured") {
     return (
       <article className={base}>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 md:p-8 items-center h-full">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 items-center h-full">
           <div className="md:col-span-6 flex flex-col gap-4">
             {p.badge && (
               <div className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-tertiary/15 border border-tertiary/40 text-tertiary text-xs font-semibold">
