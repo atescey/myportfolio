@@ -1,6 +1,8 @@
 export type Category = "fullstack" | "mobile";
 export type Link = { label: string; href: string };
+export type ProjectFeature = { title: string; desc: string };
 export type Project = {
+  id?: string;
   title: string;
   desc: string;
   cat: Category | "all";
@@ -11,6 +13,7 @@ export type Project = {
   image?: { src: string; alt: string; w: number; h: number; aspect: string; fit: string };
   badge?: string;
   note?: string;
+  features?: ProjectFeature[];
 };
 
 export const profile = {
@@ -36,6 +39,21 @@ export const communities = [
 ];
 
 export const projects: Project[] = [
+  { id: "coach", title: "Coach — Öğrenci Koçluğu & Çalışma Takip Uygulaması (PWA)", cat: "fullstack", layout: "featured", span: "md:col-span-12", badge: "Full-Stack Web / PWA",
+    desc: "Öğrencilerin çalışma oturumlarını, günlük soru sayılarını ve deneme netlerini takip edebildiği; seri (streak), rozet ve ödül oyunlaştırma mekaniklerine sahip tam kapsamlı bir web/PWA uygulaması. Zaman damgası tabanlı hesaplamalar ve localStorage kalıcılığı ile arka planda kesintisiz çalışan Pomodoro/kronometre zamanlayıcısı, PostgreSQL RLS güvenlik politikaları, otomatik SQL trigger'ları ve rol tabanlı yönetici paneli (admin) mimarisi.",
+    chips: ["Next.js", "Supabase", "PostgreSQL (RLS)", "TypeScript", "Tailwind CSS", "PWA", "Vercel"],
+    links: [
+      { label: "Canlı Siteyi Gör", href: "https://coach-study-tracker.vercel.app" },
+      { label: "GitHub İncele", href: "https://github.com/atescey/coach-study-tracker" },
+    ],
+    image: { src: "/images/projects/coach-showcase.png", alt: "Coach — Öğrenci Koçluğu & Çalışma Takip Uygulaması (PWA) arayüzü", w: 1344, h: 756, aspect: "aspect-video", fit: "object-cover" },
+    features: [
+      { title: "Arka Plan Uyumlu Zamanlayıcı", desc: "Mobil/tablet arka plana alındığında dahi dondurulmayan, Date.now() tabanlı Pomodoro ve Kronometre modülü." },
+      { title: "Gamification (Oyunlaştırma)", desc: "Günlük çalışma serisi (streak), seri koruma dondurma hakkı, otomatik kazanılan rozetler (ör. 08:00 öncesi için \"Minik Erkenci Kuş\") ve ödül talep sistemi." },
+      { title: "Kardeşler Arası Haftalık Pota", desc: "Öğrencilerin birbirlerinin çalışma sürelerini ve soru sayılarını görerek rekabet ettiği canlı liderlik tablosu." },
+      { title: "Gelişmiş Admin Paneli", desc: "Öğrenci istatistikleri, çalışma takvimi yönetimi, ödül onay/red süreçleri ve sistem yönetimi." },
+      { title: "Veritabanı Mimarisi", desc: "Supabase PostgreSQL üzerinde Row Level Security (RLS) kuralları, otomatik puan/seri güncelleyen SQL trigger'ları ve fonksiyonlar." },
+    ] },
   { title: "ModuKeys", cat: "fullstack", layout: "featured", span: "md:col-span-8", badge: "1st Place Hackathon Winner",
     desc: "An e-commerce platform for custom mechanical keyboards and keycaps, built from scratch with my team during a hackathon. It has an interactive 3D hero, a product catalog, a cart, user profiles and orders, an admin panel, a keyboard customizer and a reward game that earns discounts.",
     chips: ["Python", "3D Web", "E-Commerce"], links: [{ label: "View live demo", href: "https://keyra-proje.vercel.app" }],
